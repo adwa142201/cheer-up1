@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ส่งกำลังใจให้คนพิเศษ 💖</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Mali & Prompt for cute, warm Thai typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'mali': ['Mali', 'cursive'],
+                        'prompt': ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        'cream': '#FFFDF9',
+                        'peach-light': '#FFF0E6',
+                        'peach-soft': '#FFD6BA',
+                        'pink-pastel': '#FFE4E8',
+                        'pink-rose': '#FF9AA2',
+                        'pink-deep': '#FF758F',
+                        'brown-warm': '#5C4742',
+                        'brown-soft': '#8C7069',
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'wiggle': 'wiggle 0.6s ease-in-out',
+                        'pop-in': 'popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(0deg) scale(1)' },
+                            '25%': { transform: 'rotate(-6deg) scale(1.05)' },
+                            '50%': { transform: 'rotate(6deg) scale(1.05)' },
+                            '75%': { transform: 'rotate(-3deg) scale(1.02)' },
+                        },
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.8) translateY(15px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #FFFDF9 0%, #FFE4E8 50%, #FFF0E6 100%);
+            min-height: 100vh;
+            color: #5C4742;
+            font-family: 'Prompt', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Floating Background Particles */
+        .bg-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            opacity: 0.45;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% { opacity: 0.5; }
+            85% { opacity: 0.5; }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Burst Heart Animation for Virtual Hug */
+        .burst-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            animation: burstOut 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                transform: translate(-50%, -50%) scale(0.3);
+                opacity: 1;
+            }
+            70% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* Warm Screen Glow on Hug */
+        .warm-glow-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            background: radial-gradient(circle at center, rgba(255, 154, 162, 0.35) 0%, rgba(255, 214, 186, 0.5) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .warm-glow-overlay.active {
+            opacity: 1;
+        }
+
+        /* Custom Soft Glass Card */
+        .cozy-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 12px 32px -8px rgba(255, 117, 143, 0.15);
+        }
+
+        /* Interactive Jar Hover & Active */
+        .jar-container {
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .jar-container:active {
+            transform: scale(0.95);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF0E6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF9AA2;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="relative selection:bg-pink-rose selection:text-white pb-12">
+
+    <!-- Warm Hug Glow Overlay -->
+    <div id="warmGlow" class="warm-glow-overlay"></div>
+
+    <!-- Ambient Floating Particles Container -->
+    <div id="ambientParticles"></div>
+
+    <!-- Top Header -->
+    <header class="relative z-20 max-w-md mx-auto pt-4 px-4 flex justify-between items-center">
+        <div class="inline-flex items-center gap-1.5 bg-white/70 backdrop-blur-sm px-3 py-1 rounded-full border border-pink-pastel text-xs font-medium text-brown-soft shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-pink-deep animate-ping"></span>
+            <span>เปิดรับกำลังใจ 24 ชม.</span>
+        </div>
+    </header>
+
+    <!-- Main App Container -->
+    <main class="relative z-10 max-w-md mx-auto px-4 pt-4 space-y-6">
+
+        <!-- Hero Greeting Section -->
+        <section class="text-center space-y-2 animate-pop-in">
+            <div class="inline-block bg-white/80 px-4 py-1.5 rounded-full shadow-sm border border-pink-pastel mb-1">
+                <span class="text-sm">💌 ส่งตรงถึงคนพิเศษ</span>
+            </div>
+            <h1 class="font-mali text-2xl sm:text-3xl font-bold text-brown-warm leading-snug">
+                สวัสดีนะ <span id="displayNickname" class="text-pink-deep underline decoration-wavy decoration-peach-soft underline-offset-4"> มิ้น😍 คนเก่ง</span> ✨
+            </h1>
+            <p class="text-sm text-brown-soft max-w-xs mx-auto leading-relaxed">
+                ไม่ว่าวันนี้จะเจอเรื่องอะไรมา พื้นที่ตรงนี้มีไว้ให้พักเหนื่อยและเติมพลังใจเสมอนะ
+            </p>
+        </section>
+
+        <!-- 1. Mood Check-in Section -->
+        <section class="cozy-card rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="font-mali text-lg font-bold text-brown-warm flex items-center gap-2">
+                    <span>🌷</span> วันนี้รู้สึกยังไงบ้าง?
+                </h2>
+                <span class="text-xs text-brown-soft bg-peach-light px-2.5 py-0.5 rounded-full">จิ้มบอกได้เลย</span>
+            </div>
+
+            <!-- Mood Buttons Grid -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="selectMood('tired')" id="btn-tired" class="mood-btn flex items-center justify-center gap-2 p-3 rounded-2xl bg-cream hover:bg-pink-pastel/50 border-2 border-peach-light text-sm font-medium text-brown-warm transition-all active:scale-95">
+                    <span class="text-xl">😴</span>
+                    <span>เหนื่อยจัง</span>
+                </button>
+                <button onclick="selectMood('stressed')" id="btn-stressed" class="mood-btn flex items-center justify-center gap-2 p-3 rounded-2xl bg-cream hover:bg-pink-pastel/50 border-2 border-peach-light text-sm font-medium text-brown-warm transition-all active:scale-95">
+                    <span class="text-xl">🥺</span>
+                    <span>แอบเครียด</span>
+                </button>
+                <button onclick="selectMood('okay')" id="btn-okay" class="mood-btn flex items-center justify-center gap-2 p-3 rounded-2xl bg-cream hover:bg-pink-pastel/50 border-2 border-peach-light text-sm font-medium text-brown-warm transition-all active:scale-95">
+                    <span class="text-xl">😊</span>
+                    <span>เรื่อย ๆ สบายดี</span>
+                </button>
+                <button onclick="selectMood('happy')" id="btn-happy" class="mood-btn flex items-center justify-center gap-2 p-3 rounded-2xl bg-cream hover:bg-pink-pastel/50 border-2 border-peach-light text-sm font-medium text-brown-warm transition-all active:scale-95">
+                    <span class="text-xl">🥰</span>
+                    <span>วันนี้แฮปปี้!</span>
+                </button>
+            </div>
+
+            <!-- Mood Response Box -->
+            <div id="moodResponseBox" class="hidden bg-peach-light/80 border border-peach-soft rounded-2xl p-4 text-center space-y-1">
+                <p id="moodResponseTitle" class="font-mali font-bold text-pink-deep text-base"></p>
+                <p id="moodResponseText" class="text-sm text-brown-warm leading-relaxed"></p>
+            </div>
+        </section>
+
+        <!-- 2. Interactive Encouragement Jar -->
+        <section class="cozy-card rounded-3xl p-5 text-center space-y-4">
+            <div class="space-y-1">
+                <h2 class="font-mali text-lg font-bold text-brown-warm">🫙 โหลลูกอมกำลังใจ</h2>
+                <p class="text-xs text-brown-soft">ลองจิ้มที่โหลเพื่อหยิบข้อความสุ่มดูสิ</p>
+            </div>
+
+            <div onclick="pickJarNote()" id="jarBox" class="jar-container inline-flex flex-col items-center justify-center w-28 h-28 rounded-3xl bg-gradient-to-b from-peach-light to-pink-pastel border-2 border-peach-soft shadow-inner animate-float select-none">
+                <span class="text-5xl">🫙</span>
+                <span class="text-[11px] font-mali font-semibold text-pink-deep mt-1">จิ้มเลย!</span>
+            </div>
+
+            <div id="jarNoteDisplay" class="bg-cream border-2 border-dashed border-pink-rose/60 rounded-2xl p-4 min-h-[84px] flex items-center justify-center">
+                <p id="jarNoteText" class="font-mali text-sm sm:text-base text-brown-warm leading-relaxed">
+                    “มีข้อความน่ารัก ๆ รออยู่ในโหลเพียบเลย ลองจิ้มเปิดดูนะ 🍬”
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. Virtual Hug Button Section -->
+        <section class="cozy-card rounded-3xl p-5 text-center space-y-3">
+            <h2 class="font-mali text-lg font-bold text-brown-warm">🤗 กอดเติมพลังทิพย์</h2>
+            <p class="text-xs text-brown-soft">กดปุ่มด้านล่างเวลาต้องการกอดอุ่น ๆ</p>
+
+            <button onclick="sendVirtualHug(event)" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-pink-rose to-pink-deep hover:opacity-95 text-white font-mali font-bold text-base shadow-lg shadow-pink-deep/25 transition transform active:scale-95 flex items-center justify-center gap-2">
+                <span>ส่งกอดอุ่น ๆ 1 ที</span>
+                <span class="text-xl">💖</span>
+            </button>
+
+            <p class="text-xs text-brown-soft pt-1">
+                รับกอดไปแล้วทั้งหมด <span id="hugCount" class="font-bold text-pink-deep text-sm">0</span> ครั้ง
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Simple Modal for Customizing Name -->
+    <div id="nameModal" class="fixed inset-0 z-50 hidden bg-brown-warm/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-cream rounded-3xl max-w-xs w-full p-6 border-2 border-peach-soft shadow-xl space-y-4 animate-pop-in">
+            <h3 class="font-mali text-lg font-bold text-brown-warm text-center">ใส่ชื่อคนพิเศษ 🎀</h3>
+            <input id="nicknameInput" type="text" placeholder="เช่น โคลอี้คนเก่ง" class="w-full px-4 py-2.5 rounded-xl bg-peach-light/60 border border-peach-soft text-sm text-brown-warm focus:outline-none focus:border-pink-deep">
+            <div class="flex gap-2">
+                <button onclick="closeNameModal()" class="flex-1 py-2 rounded-xl bg-peach-light text-brown-soft text-sm font-medium">ยกเลิก</button>
+                <button onclick="saveNickname()" class="flex-1 py-2 rounded-xl bg-pink-deep text-white text-sm font-medium">บันทึก</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ambient floating particles
+        const particleIcons = ["🌸", "💖", "✨", "☁️", "🌷", "🧸"];
+        const ambientContainer = document.getElementById("ambientParticles");
+
+        function createAmbientParticle() {
+            const el = document.createElement("span");
+            el.className = "bg-particle text-lg sm:text-xl";
+            el.textContent = particleIcons[Math.floor(Math.random() * particleIcons.length)];
+            el.style.left = Math.random() * 100 + "vw";
+            el.style.animationDuration = (8 + Math.random() * 7) + "s";
+            ambientContainer.appendChild(el);
+            setTimeout(() => el.remove(), 15000);
+        }
+        setInterval(createAmbientParticle, 1200);
+
+        // 1. Mood Check-in Logic
+        const moodData = {
+            tired: {
+                title: "กอด ๆ นะคนเก่ง 🧸",
+                text: "วันนี้ใช้พลังไปเยอะแล้ว อย่าลืมดื่มน้ำอุ่น ๆ พักสายตา และนอนพักให้เต็มอิ่มนะ พรุ่งนี้ค่อยเริ่มใหม่ก็ได้"
+            },
+            stressed: {
+                title: "หายใจเข้าลึก ๆ นะ 🌿",
+                text: "ไม่ต้องแบกทุกอย่างไว้คนเดียว ค่อย ๆ แก้ไปทีละเรื่อง เธอผ่านเรื่องยาก ๆ มาได้ตั้งหลายครั้ง ครั้งนี้ก็ต้องผ่านไปได้แน่นอน"
+            },
+            okay: {
+                title: "วันเรียบง่ายก็ดีเหมือนกัน ☁️",
+                text: "ขอให้ช่วงเวลาที่เหลือของวันนี้มีเรื่องเล็ก ๆ ที่ทำให้ยิ้มได้ หาของอร่อย ๆ กินด้วยนะ!"
+            },
+            happy: {
+                title: "เย้! ดีใจด้วยนะ ✨",
+                text: "ขอให้ความสุขและรอยยิ้มสดใสแบบนี้ให้อยู่กับเธอไปนาน ๆ เลยนะ คนเก่งสมควรได้รับสิ่งดี ๆ เสมอ"
+            }
+        };
+
+        function selectMood(mood) {
+            document.querySelectorAll(".mood-btn").forEach(btn => {
+                btn.classList.remove("border-pink-deep", "bg-pink-pastel/60");
+                btn.classList.add("border-peach-light", "bg-cream");
+            });
+
+            const activeBtn = document.getElementById(`btn-${mood}`);
+            activeBtn.classList.remove("border-peach-light", "bg-cream");
+            activeBtn.classList.add("border-pink-deep", "bg-pink-pastel/60");
+
+            const box = document.getElementById("moodResponseBox");
+            document.getElementById("moodResponseTitle").textContent = moodData[mood].title;
+            document.getElementById("moodResponseText").textContent = moodData[mood].text;
+
+            box.classList.remove("hidden", "animate-pop-in");
+            void box.offsetWidth;
+            box.classList.add("animate-pop-in");
+        }
+
+        // 2. Jar Notes Logic
+        const jarNotes = [
+            "“เธอเก่งกว่าที่ตัวเองคิดไว้เยอะเลยนะ ภูมิใจในตัวเองให้มาก ๆ ล่ะ 🌟”",
+            "“ถ้าวันนี้มันหนักเกินไป อนุญาตให้ตัวเองพักได้เลย ไม่ต้องฝืนนะ 🛋️”",
+            "“ไม่ว่าผลลัพธ์จะเป็นยังไง ความตั้งใจของเธอก็มีค่าเสมอ 🌷”",
+            "“อย่าลืมกินของอร่อย ๆ เป็นรางวัลให้ตัวเองด้วยนะวันนี้ 🍰”",
+            "“มีคนคอยเอาใจช่วยและอยู่ข้าง ๆ เธอตรงนี้เสมอเลยนะ 💖”",
+            "“ท้องฟ้าหลังฝนตกมักจะสดใสเสมอ อดทนอีกนิดนะคนเก่ง 🌈”"
+        ];
+        let lastNoteIndex = -1;
+
+        function pickJarNote() {
+            const jarBox = document.getElementById("jarBox");
+            const noteText = document.getElementById("jarNoteText");
+
+            jarBox.classList.remove("animate-wiggle");
+            void jarBox.offsetWidth;
+            jarBox.classList.add("animate-wiggle");
+
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * jarNotes.length);
+            } while (idx === lastNoteIndex);
+            lastNoteIndex = idx;
+
+            noteText.classList.remove("animate-pop-in");
+            void noteText.offsetWidth;
+            noteText.textContent = jarNotes[idx];
+            noteText.classList.add("animate-pop-in");
+        }
+
+        // 3. Virtual Hug Logic
+        let hugCount = 0;
+        const hugEmojis = ["💖", "💕", "💗", "🤗", "🌸", "✨"];
+
+        function sendVirtualHug(e) {
+            hugCount += 1;
+            document.getElementById("hugCount").textContent = hugCount;
+
+            const glow = document.getElementById("warmGlow");
+            glow.classList.add("active");
+            setTimeout(() => glow.classList.remove("active"), 500);
+
+            const originX = e.clientX || window.innerWidth / 2;
+            const originY = e.clientY || window.innerHeight / 2;
+
+            for (let i = 0; i < 14; i++) {
+                const heart = document.createElement("span");
+                heart.className = "burst-heart text-2xl";
+                heart.textContent = hugEmojis[Math.floor(Math.random() * hugEmojis.length)];
+                heart.style.left = originX + "px";
+                heart.style.top = originY + "px";
+
+                const angle = (Math.PI * 2 * i) / 14 + (Math.random() * 0.3);
+                const distance = 80 + Math.random() * 110;
+                const tx = Math.cos(angle) * distance + "px";
+                const ty = Math.sin(angle) * distance - 40 + "px";
+                const rot = (Math.random() * 60 - 30) + "deg";
+
+                heart.style.setProperty("--tx", tx);
+                heart.style.setProperty("--ty", ty);
+                heart.style.setProperty("--rot", rot);
+
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1400);
+            }
+        }
+
+        // Customize Name Modal
+        function openNameModal() {
+            const modal = document.getElementById("nameModal");
+            const input = document.getElementById("nicknameInput");
+            input.value = document.getElementById("displayNickname").textContent;
+            modal.classList.remove("hidden");
+            input.focus();
+        }
+
+        function closeNameModal() {
+            document.getElementById("nameModal").classList.add("hidden");
+        }
+
+        function saveNickname() {
+            const val = document.getElementById("nicknameInput").value.trim();
+            if (val) {
+                document.getElementById("displayNickname").textContent = val;
+            }
+            closeNameModal();
+        }
+    </script>
+</body>
+</html>
